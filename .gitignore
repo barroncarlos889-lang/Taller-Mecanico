@@ -7,7 +7,7 @@ env/
 
 staticfiles/
 media/
-# local config and databases
+
 .env
 *.sqlite3
 
