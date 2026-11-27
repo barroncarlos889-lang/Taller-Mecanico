@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso del personal - EL TAPÓN</title>
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">🔧 EL TAPÓN</div>
+        <nav><a href="{% url 'inicio' %}">Volver al sitio</a></nav>
+    </header>
+
+    <main class="dashboard">
+        <h1>Acceso del personal</h1>
+        <p>Inicia sesión con tu cuenta del taller.</p>
+        {% if form.non_field_errors %}
+            <p role="alert">El usuario o la contraseña no son correctos. Inténtalo de nuevo.</p>
+        {% endif %}
+        {% if next %}
+            <p>Inicia sesión para continuar.</p>
+        {% endif %}
+        <form method="post">
+            {% csrf_token %}
+            <div>
+                <label for="id_username">Usuario</label>
+                <input id="id_username" name="username" type="text" autocomplete="username" required autofocus>
+                {{ form.username.errors }}
+            </div>
+            <div>
+                <label for="id_password">Contraseña</label>
+                <input id="id_password" name="password" type="password" autocomplete="current-password" required>
+                {{ form.password.errors }}
+            </div>
+            <input type="hidden" name="next" value="{{ next }}">
+            <button class="boton" type="submit">Iniciar sesión</button>
+        </form>
+    </main>
+</body>
+</html>

@@ -1,0 +1,115 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios - EL TAPÓN</title>
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">🔧 EL TAPÓN</div>
+
+        <nav>
+            <a href="{% url 'inicio' %}">Inicio</a>
+            <a href="{% url 'lista_clientes' %}">Clientes</a>
+            <a href="{% url 'lista_vehiculos' %}">Vehículos</a>
+            <a href="{% url 'lista_servicios' %}">Servicios</a>
+                    <a href="{% url 'dashboard' %}">Panel</a>
+            <form method="post" action="{% url 'logout' %}" style="display:inline">
+                {% csrf_token %}
+                <button type="submit">Cerrar sesión</button>
+            </form>
+        </nav>
+    </header>
+
+    <div class="contenedor">
+
+        <h1>Registro de servicios</h1>
+
+        <h2>Registrar nuevo servicio</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Vehículo:</label>
+            <select name="vehiculo" required>
+                <option value="">Seleccionar vehículo</option>
+
+                {% for vehiculo in vehiculos %}
+                    <option value="{{ vehiculo.id }}">
+                        {{ vehiculo.marca }} {{ vehiculo.modelo }} - {{ vehiculo.placas }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label>Descripción del servicio:</label>
+            <input type="text" name="descripcion" required>
+
+            <label>Fecha:</label>
+            <input type="date" name="fecha" required>
+
+            <label>Costo:</label>
+            <input type="number" name="costo" step="0.01" min="0" required>
+
+            <button type="submit">Registrar servicio</button>
+        </form>
+
+        <h2>Servicios registrados</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Vehículo</th>
+                    <th>Cliente</th>
+                    <th>Descripción</th>
+                    <th>Fecha</th>
+                    <th>Costo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for servicio in servicios %}
+                <tr>
+                    <td>
+                        {{ servicio.vehiculo.marca }}
+                        {{ servicio.vehiculo.modelo }}
+                        ({{ servicio.vehiculo.placas }})
+                    </td>
+
+                    <td>{{ servicio.vehiculo.cliente.nombre }}</td>
+                    <td>{{ servicio.descripcion }}</td>
+                    <td>{{ servicio.fecha }}</td>
+                    <td>${{ servicio.costo }}</td>
+
+                    <td>
+                        <a href="{% url 'editar_servicio' servicio.id %}">Editar</a>
+
+                        <form method="POST" action="{% url 'eliminar_servicio' servicio.id %}">
+                            {% csrf_token %}
+                            <button type="submit">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="6">No hay servicios registrados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+    <footer>
+        <p>Taller Mecánico "El Tapón" © 2026</p>
+    </footer>
+
+</body>
+</html>

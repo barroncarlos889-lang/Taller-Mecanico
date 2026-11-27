@@ -1,0 +1,77 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar vehículo - EL TAPÓN</title>
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">🔧 EL TAPÓN</div>
+
+        <nav>
+            <a href="{% url 'inicio' %}">Inicio</a>
+            <a href="{% url 'lista_clientes' %}">Clientes</a>
+            <a href="{% url 'lista_vehiculos' %}">Vehículos</a>
+            <a href="{% url 'lista_servicios' %}">Servicios</a>
+                    <a href="{% url 'dashboard' %}">Panel</a>
+            <form method="post" action="{% url 'logout' %}" style="display:inline">
+                {% csrf_token %}
+                <button type="submit">Cerrar sesión</button>
+            </form>
+        </nav>
+    </header>
+
+    <div class="contenedor">
+
+        <h1>Editar vehículo</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Propietario:</label>
+            <select name="cliente" required>
+                {% for cliente in clientes %}
+                    <option value="{{ cliente.id }}"
+                        {% if cliente.id == vehiculo.cliente.id %}selected{% endif %}>
+                        {{ cliente.nombre }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label>Marca:</label>
+            <input type="text" name="marca"
+                   value="{{ vehiculo.marca }}" required>
+
+            <label>Modelo:</label>
+            <input type="text" name="modelo"
+                   value="{{ vehiculo.modelo }}" required>
+
+            <label>Año:</label>
+            <input type="number" name="año"
+                   value="{{ vehiculo.año }}" required>
+
+            <label>Placas:</label>
+            <input type="text" name="placas"
+                   value="{{ vehiculo.placas }}" required>
+
+            <button type="submit">Guardar cambios</button>
+        </form>
+
+        <br>
+
+        <a href="{% url 'lista_vehiculos' %}">Regresar a vehículos</a>
+
+    </div>
+
+    <footer>
+        <p>Taller Mecánico "El Tapón" © 2026</p>
+    </footer>
+
+</body>
+</html>

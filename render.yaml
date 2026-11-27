@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: taller-el-tapon
+    runtime: python
+    plan: free
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn taller.wsgi:application"
+    envVars:
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        value: "taller-el-tapon.onrender.com"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: taller-el-tapon-db
+          property: connectionString
+      - key: SECURE_SSL_REDIRECT
+        value: "True"
+databases:
+  - name: taller-el-tapon-db
+    plan: free

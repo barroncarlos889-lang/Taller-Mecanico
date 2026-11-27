@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solicitar cita - EL TAPÓN</title><link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+</head>
+<body>
+<header class="header"><div class="logo">🔧 EL TAPÓN</div>
+<nav><a href="{% url 'inicio' %}">Inicio</a><a href="{% url 'solicitar_cita' %}">Solicitar cita</a><a href="{% url 'login' %}">Acceso de personal</a></nav></header>
+<main class="contenedor">
+<h1>Solicita una cita</h1>
+<p>Completa tus datos y dinos qué servicio necesita tu vehículo. Tu solicitud quedará pendiente hasta que el taller confirme la fecha y hora.</p>
+{% if messages %}{% for message in messages %}<p class="mensaje-exito">{{ message }}</p>{% endfor %}{% endif %}
+<form method="post">{% csrf_token %}
+{% if form.non_field_errors %}<div class="errores">{{ form.non_field_errors }}</div>{% endif %}
+<label for="{{ form.nombre.id_for_label }}">Nombre completo</label>{{ form.nombre }}{{ form.nombre.errors }}
+<label for="{{ form.telefono.id_for_label }}">Teléfono</label>{{ form.telefono }}{{ form.telefono.errors }}
+<label for="{{ form.marca_vehiculo.id_for_label }}">Marca del vehículo</label>{{ form.marca_vehiculo }}{{ form.marca_vehiculo.errors }}
+<label for="{{ form.modelo_vehiculo.id_for_label }}">Modelo / año</label>{{ form.modelo_vehiculo }}{{ form.modelo_vehiculo.errors }}
+<label for="{{ form.placas.id_for_label }}">Placas (opcional)</label>{{ form.placas }}{{ form.placas.errors }}
+<label for="{{ form.servicio_solicitado.id_for_label }}">Servicio que necesitas</label>{{ form.servicio_solicitado }}{{ form.servicio_solicitado.errors }}
+<label for="{{ form.fecha_preferida.id_for_label }}">Fecha preferida</label>{{ form.fecha_preferida }}{{ form.fecha_preferida.errors }}
+<label for="{{ form.hora_preferida.id_for_label }}">Hora preferida</label>{{ form.hora_preferida }}{{ form.hora_preferida.errors }}
+<label for="{{ form.comentarios.id_for_label }}">Comentarios adicionales (opcional)</label>{{ form.comentarios }}{{ form.comentarios.errors }}
+<button class="boton" type="submit">Enviar solicitud</button>
+</form><p style="margin-top:20px"><a href="{% url 'inicio' %}">Volver al inicio</a></p>
+</main><footer><p>Taller Mecánico "EL TAPÓN" © 2026</p></footer>
+</body></html>
