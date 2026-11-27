@@ -1,16 +1,16 @@
-# Python
+
 __pycache__/
 *.py[cod]
 .venv/
 venv/
 env/
-# Django
+
 staticfiles/
 media/
 # local config and databases
 .env
 *.sqlite3
-# IDE
+
 .vscode/
 .idea/
 .DS_Store
